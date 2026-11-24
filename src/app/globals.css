@@ -180,7 +180,8 @@ body {
    1. entrance kinds (armed by motion-root.tsx, below-the-fold only)
    2. the hero load sequence (the page's one authored moment)
    3. responses to the visitor (hover, press, filter, navigation)
-   Only transform / opacity / filter / clip-path move. No bounce.
+   Only transform / opacity / filter / clip-path move. No bounce,
+   except the chat launcher's hop, which exists to say "tap me".
    ───────────────────────────────────────────────────────────── */
 :root {
   --e: cubic-bezier(0.16, 1, 0.3, 1);
@@ -726,4 +727,71 @@ button:hover > .nudge {
   .twin-step {
     animation: twin-step-in 0.25s var(--e) backwards;
   }
+
+  /* chat launcher: a short hop with squash, plus one ripple, so it reads as tappable */
+  @keyframes twin-hop {
+    0%, 100% { transform: translateY(0) scale(1, 1); }
+    14% { transform: translateY(0) scale(1.06, 0.92); }
+    32% { transform: translateY(-16px) scale(0.96, 1.05); }
+    50% { transform: translateY(0) scale(1.07, 0.9); }
+    64% { transform: translateY(-6px) scale(0.99, 1.02); }
+    78% { transform: translateY(0) scale(1.02, 0.98); }
+  }
+  @keyframes twin-ripple {
+    from { opacity: 0.7; transform: scale(1); }
+    to { opacity: 0; transform: scale(1.6); }
+  }
+  .twin-launcher[data-hop] {
+    animation: twin-hop 0.9s var(--e2) both;
+    transform-origin: 50% 100%;
+  }
+  .twin-launcher[data-hop]::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 9999px;
+    border: 2px solid var(--color-accent);
+    animation: twin-ripple 1.1s var(--e2) 0.35s both;
+    pointer-events: none;
+  }
+  @keyframes twin-teaser-in {
+    from { opacity: 0; transform: translateY(10px) scale(0.92); }
+  }
+  .twin-teaser {
+    animation: twin-teaser-in 0.45s var(--e) backwards;
+    transform-origin: calc(100% - 2rem) 100%;
+  }
+  .twin-teaser-text {
+    animation: page-in 0.35s var(--e2) backwards;
+  }
+  @keyframes twin-dot {
+    0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+    30% { transform: translateY(-4px); opacity: 1; }
+  }
+  .twin-typing span {
+    animation: twin-dot 1s var(--io) infinite;
+  }
+  .twin-typing span:nth-child(2) { animation-delay: 0.15s; }
+  .twin-typing span:nth-child(3) { animation-delay: 0.3s; }
+  @keyframes twin-online {
+    from { opacity: 0.6; transform: scale(1); }
+    to { opacity: 0; transform: scale(2.6); }
+  }
+  .twin-online::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background: inherit;
+    animation: twin-online 1.8s var(--e2) infinite;
+  }
+}
+
+/* typing dots (static under reduced motion) */
+.twin-typing span {
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: var(--color-text-muted);
 }

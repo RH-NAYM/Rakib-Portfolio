@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode, type TouchEvent } from "react";
 import Link from "next/link";
-import { Check, ChevronDown, Copy, Loader2, Mail, Maximize2, MoreHorizontal, Play, Reply, X } from "lucide-react";
+import { Check, ChevronDown, Copy, Loader2, Mail, Maximize2, MessageCircle, MoreHorizontal, Play, Reply, X } from "lucide-react";
 import { profile } from "@/content/site";
 import type { Media } from "@/lib/twin-events";
 import {
@@ -548,29 +548,78 @@ function Conversation({ variant, onClose }: { variant: "panel" | "page"; onClose
 
 /* ── floating launcher + panel (every page) ───────────────────────────────── */
 
+const TEASER_KEY = "twin-teaser-dismissed"; // per session: closed with ×
+const HOP_FIRST_MS = 3500;
+const HOP_EVERY_MS = 14000;
+const HOP_MAX = 4;
+const TEASER_MS = 5500;
+const TYPING_MS = 1100;
+
 export function ChatLauncher() {
   const [open, setOpen] = useState(false);
-  const [label, setLabel] = useState(false);
+  const [engaged, setEngaged] = useState(true); // opened the chat before (assume yes until storage says otherwise)
+  const [hop, setHop] = useState(0); // bumping the key restarts the hop animation
+  const [teaser, setTeaser] = useState<"hidden" | "typing" | "shown">("hidden");
 
   useEffect(() => {
     let seen = true;
+    let dismissed = true;
     try {
       seen = localStorage.getItem(LABEL_KEY) === "1";
+      dismissed = sessionStorage.getItem(TEASER_KEY) === "1";
     } catch {}
-    if (!seen && window.innerWidth >= 640) {
-      setLabel(true);
-      const id = setTimeout(() => setLabel(false), 6000);
-      return () => clearTimeout(id);
+    setEngaged(seen);
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    if (!dismissed) {
+      timers.push(setTimeout(() => setTeaser("typing"), seen ? TEASER_MS * 2 : TEASER_MS));
+      timers.push(setTimeout(() => setTeaser((v) => (v === "typing" ? "shown" : v)), (seen ? TEASER_MS * 2 : TEASER_MS) + TYPING_MS));
     }
+    return () => timers.forEach(clearTimeout);
   }, []);
+
+  // A few hops to say "I'm interactive", then rest. Stops for good once the chat is opened.
+  useEffect(() => {
+    if (open) return;
+    let n = 0;
+    let id: ReturnType<typeof setTimeout>;
+    const tick = (delay: number) => {
+      id = setTimeout(() => {
+        if (document.visibilityState === "visible") {
+          setHop((h) => h + 1);
+          n++;
+        }
+        if (n < (engaged ? 1 : HOP_MAX)) tick(HOP_EVERY_MS);
+      }, delay);
+    };
+    tick(HOP_FIRST_MS);
+    return () => clearTimeout(id);
+  }, [open, engaged]);
 
   const toggle = () => {
     setOpen((o) => !o);
-    setLabel(false);
+    setTeaser("hidden");
+    setEngaged(true);
     try {
       localStorage.setItem(LABEL_KEY, "1");
     } catch {}
   };
+
+  const dismissTeaser = () => {
+    setTeaser("hidden");
+    try {
+      sessionStorage.setItem(TEASER_KEY, "1");
+    } catch {}
+  };
+
+  useEffect(() => {
+    if (open) return;
+    if (teaser === "hidden") return;
+    const esc = (e: globalThis.KeyboardEvent) => {
+      if (e.key === "Escape") dismissTeaser();
+    };
+    window.addEventListener("keydown", esc);
+    return () => window.removeEventListener("keydown", esc);
+  }, [open, teaser]);
 
   useEffect(() => {
     if (!open) return;
@@ -584,11 +633,47 @@ export function ChatLauncher() {
   return (
     <>
       {!open && (
-        <div className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-[max(1.25rem,env(safe-area-inset-right))] z-50 flex items-center gap-3">
-          {label && <span className="page-in hidden rounded-full border border-[--color-border-strong] bg-[--color-surface] px-3.5 py-1.5 text-sm text-[--color-text] shadow-[0_8px_24px_rgba(0,0,0,0.45)] sm:block">{t("open", "en")}</span>}
-          <button type="button" onClick={toggle} aria-label={t("open", "en")} className="press rounded-full ring-2 ring-[--color-accent] ring-offset-2 ring-offset-[--color-bg] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[--color-accent]">
-            <Avatar size={56} />
-          </button>
+        <div className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-[max(1.25rem,env(safe-area-inset-right))] z-50 flex flex-col items-end gap-3">
+          <div aria-live="polite">
+            {teaser !== "hidden" && (
+              <div className="twin-teaser relative w-[min(19rem,calc(100vw-2.5rem))] rounded-[18px] rounded-br-[6px] border border-[--color-border-strong] bg-[--color-surface] p-4 pr-10 shadow-[0_18px_48px_rgba(0,0,0,0.55)]">
+                <button type="button" onClick={dismissTeaser} aria-label="Dismiss" className="absolute right-2 top-2 grid h-7 w-7 place-items-center rounded-full text-[--color-text-faint] hover:bg-[--color-surface-2] hover:text-[--color-text]">
+                  <X size={15} />
+                </button>
+                <p className="flex items-center gap-2 text-[13px] text-[--color-text-muted]">
+                  <span className="twin-online relative inline-block h-2 w-2 rounded-full bg-[#34d399]" aria-hidden />
+                  {t("name", "en")}, online
+                </p>
+                {teaser === "typing" ? (
+                  <p className="twin-typing mt-3 flex h-6 items-center gap-1" aria-label="Typing">
+                    <span /><span /><span />
+                  </p>
+                ) : (
+                  <>
+                    <p className="twin-teaser-text mt-2 text-[15px] leading-snug text-[--color-text]">
+                      Hi, I&apos;m Rakib&apos;s AI twin. Ask me about his projects, skills or availability. I reply in seconds.
+                    </p>
+                    <button type="button" onClick={toggle} className="twin-teaser-text press mt-3 inline-flex items-center gap-2 rounded-full bg-[--color-accent] px-4 py-2 text-sm font-semibold text-[#04121c] hover:bg-[--color-accent-strong]">
+                      <MessageCircle size={16} strokeWidth={2.25} />
+                      Start a chat
+                    </button>
+                  </>
+                )}
+                <span aria-hidden className="absolute -bottom-[7px] right-6 h-3.5 w-3.5 rotate-45 border-b border-r border-[--color-border-strong] bg-[--color-surface]" />
+              </div>
+            )}
+          </div>
+          <div className="group relative flex items-center gap-3">
+            <span className="pointer-events-none hidden rounded-full border border-[--color-border-strong] bg-[--color-surface] px-3.5 py-1.5 text-sm text-[--color-text] opacity-0 shadow-[0_8px_24px_rgba(0,0,0,0.45)] transition-opacity duration-200 group-hover:opacity-100 sm:block">
+              {t("open", "en")}
+            </span>
+            <button key={hop} type="button" onClick={toggle} aria-label={t("open", "en")} data-hop={hop > 0 ? "" : undefined} className="twin-launcher press relative rounded-full ring-2 ring-[--color-accent] ring-offset-2 ring-offset-[--color-bg] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[--color-accent]">
+              <Avatar size={56} />
+              <span aria-hidden className="absolute -left-1 -top-1 grid h-6 w-6 place-items-center rounded-full bg-[--color-accent] text-[#04121c] shadow-[0_0_0_3px_var(--color-bg)]">
+                <MessageCircle size={13} strokeWidth={2.5} />
+              </span>
+            </button>
+          </div>
         </div>
       )}
       {open && (

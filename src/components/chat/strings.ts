@@ -123,7 +123,7 @@ const S = {
   aiTag: { en: "AI", bn: "AI", banglish: "AI" },
   // /chat side panel (desktop): what the twin is for and how it answers
   railLead: {
-    en: "Ask what you'd ask in a first interview. I answer from my CV, case studies and notes, and link the source behind each claim.",
+    en: "Treat this like a first interview. I draw answers from my CV, projects, and notes, and link the source for every claim.",
     bn: "প্রথম ইন্টারভিউতে যা জিজ্ঞেস করতেন, তা-ই করুন। আমার CV, কেস স্টাডি আর নোট থেকে উত্তর দিই, আর প্রতিটি তথ্যের সূত্র দেখাই।",
     banglish: "First interview e ja jiggesh korten, tai korun. Amar CV, case study ar notes theke answer dei, ar protiti claim er source dekhai.",
   },

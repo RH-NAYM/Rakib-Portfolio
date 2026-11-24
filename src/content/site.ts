@@ -9,12 +9,11 @@ import { repos, domains } from "@/content/projects";
 export const profile = {
   name: "MD Rakibul Hasan Naym",
   shortName: "Rakib",
-  // Keep in sync with LinkedIn, Upwork and Fiverr — all use "Applied AI Engineer".
   title: "Applied AI Engineer & AI Team Lead",
   tagline:
     "Production Computer Vision · Generative AI (RAG & AI Agents) · GPU-Optimized MLOps",
   positioning:
-    "I design, build, and own production AI at national scale — computer-vision systems serving 2M+ retail outlets, plus current-generation RAG, multi-agent, and real-time voice systems, all on GPU-optimized, self-hosted infrastructure.",
+    "I design, build, and own production AI at national scale: computer-vision systems serving 2M+ retail outlets, plus current-generation RAG, multi-agent, and real-time voice systems — all on GPU-optimized, self-hosted infrastructure.",
   location: "Dhaka, Bangladesh",
   email: "naym.mj@gmail.com",
   phone: "+880 163 883 0165",
@@ -70,7 +69,7 @@ export type Service = { title: string; blurb: string; from: string; image: strin
 export const services: Service[] = [
   {
     title: "Custom YOLO object detection",
-    blurb: "Detection & segmentation trained on your data — retail, safety, vehicles, defects — with metrics and an inference API.",
+    blurb: "Detection and segmentation trained on your data — retail, safety, vehicles, defects — with metrics and an inference API.",
     from: "$90", image: "/images/services/g01-yolo.jpg",
   },
   {
@@ -221,10 +220,10 @@ export const experience: ExperienceItem[] = [
         title: "Applied AI Engineer & AI Team Lead",
         period: "Aug 2024 – Present",
         bullets: [
-          "Lead AI strategy and delivery, from research to deployment and monitoring, across retail-execution, manufacturing and surveillance products, and mentor a growing AI team.",
+          "Lead AI strategy and delivery from research through deployment and monitoring, across retail-execution, manufacturing and surveillance products, and mentor a growing AI team.",
           "Built production RAG and multi-agent systems with self-correcting planner, executor and critic loops, plus strictly grounded RAG over Bangla PDFs.",
           "Built a real-time conversational voice agent with tuned latency, then took it to real outbound phone calls with local voice cloning.",
-          "Designed, built and run two on-premises GPU servers that host most of the team's AI services and training, in place of rented cloud GPUs.",
+          "Designed, built and run two on-premises GPU servers that host most of the team's AI services and training, replacing rented cloud GPUs.",
         ],
         stack: ["LangGraph", "MongoDB Atlas Vector Search", "WebRTC", "LiveKit", "Twilio SIP", "XTTS v2", "MCP", "Ubuntu GPU servers"],
       },
@@ -294,9 +293,9 @@ export const education = {
 } as const;
 
 export const recognition = [
-  "Maintainer of 50+ personal and 11+ organizational Hugging Face model repositories spanning computer vision, OCR, LLM fine-tuning, and deployment workflows.",
-  "Author of an open-source OpenCV computer-vision tutorial series and production-ready model cards / inference scripts adopted by the wider ML community.",
-  "Upwork: 5.0/5.0 client rating on delivered ML and computer-vision contracts.",
+  "Maintain 50+ personal and 11+ organizational Hugging Face repositories for computer vision, OCR, and LLM deployment.",
+  "Write open-source OpenCV tutorials and inference scripts used by the machine learning community.",
+  "Earned a 5.0/5.0 client rating on Upwork for machine learning and computer vision contracts.",
 ] as const;
 
 export const languages = "Bangla (native) · English (professional working proficiency)";
