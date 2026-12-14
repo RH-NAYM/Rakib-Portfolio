@@ -116,7 +116,8 @@ test("Bangla answers render in Anek Bangla with roomy line-height (design 5A)", 
   await dlg.getByRole("textbox").press("Enter");
   // UI switches to বাংলা as soon as a Bengali message is sent (design 7C)
   await expect(dlg.getByPlaceholder("রাকিবের টুইনকে লিখুন…")).toBeVisible();
-  const p = dlg.locator('p[lang="bn"]').filter({ hasText: "আমি HawkEyes" });
+  // `lang` sits on the answer's wrapper, so every paragraph inside inherits it.
+  const p = dlg.getByTestId("twin-bubble").locator('[lang="bn"] p').filter({ hasText: "আমি HawkEyes" });
   await expect(p).toBeVisible();
   const style = await p.evaluate((el) => ({ font: getComputedStyle(el).fontFamily, lh: getComputedStyle(el).lineHeight, fs: getComputedStyle(el).fontSize }));
   expect(style.font).toMatch(/Anek/i);

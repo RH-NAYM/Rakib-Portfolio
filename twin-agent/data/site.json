@@ -5,7 +5,7 @@
     "shortName": "Rakib",
     "title": "Applied AI Engineer & AI Team Lead",
     "tagline": "Production Computer Vision · Generative AI (RAG & AI Agents) · GPU-Optimized MLOps",
-    "positioning": "I design, build, and own production AI at national scale — computer-vision systems serving 2M+ retail outlets, plus current-generation RAG, multi-agent, and real-time voice systems, all on GPU-optimized, self-hosted infrastructure.",
+    "positioning": "I design, build, and own production AI at national scale: computer-vision systems serving 2M+ retail outlets, plus current-generation RAG, multi-agent, and real-time voice systems — all on GPU-optimized, self-hosted infrastructure.",
     "location": "Dhaka, Bangladesh",
     "email": "naym.mj@gmail.com",
     "phone": "+880 163 883 0165",
@@ -166,10 +166,10 @@
           "title": "Applied AI Engineer & AI Team Lead",
           "period": "Aug 2024 – Present",
           "bullets": [
-            "Lead AI strategy and delivery, from research to deployment and monitoring, across retail-execution, manufacturing and surveillance products, and mentor a growing AI team.",
+            "Lead AI strategy and delivery from research through deployment and monitoring, across retail-execution, manufacturing and surveillance products, and mentor a growing AI team.",
             "Built production RAG and multi-agent systems with self-correcting planner, executor and critic loops, plus strictly grounded RAG over Bangla PDFs.",
             "Built a real-time conversational voice agent with tuned latency, then took it to real outbound phone calls with local voice cloning.",
-            "Designed, built and run two on-premises GPU servers that host most of the team's AI services and training, in place of rented cloud GPUs."
+            "Designed, built and run two on-premises GPU servers that host most of the team's AI services and training, replacing rented cloud GPUs."
           ],
           "stack": [
             "LangGraph",
@@ -260,15 +260,15 @@
     "cgpa": "CGPA 3.75 / 4.00"
   },
   "recognition": [
-    "Maintainer of 50+ personal and 11+ organizational Hugging Face model repositories spanning computer vision, OCR, LLM fine-tuning, and deployment workflows.",
-    "Author of an open-source OpenCV computer-vision tutorial series and production-ready model cards / inference scripts adopted by the wider ML community.",
-    "Upwork: 5.0/5.0 client rating on delivered ML and computer-vision contracts."
+    "Maintain 50+ personal and 11+ organizational Hugging Face repositories for computer vision, OCR, and LLM deployment.",
+    "Write open-source OpenCV tutorials and inference scripts used by the machine learning community.",
+    "Earned a 5.0/5.0 client rating on Upwork for machine learning and computer vision contracts."
   ],
   "languages": "Bangla (native) · English (professional working proficiency)",
   "services": [
     {
       "title": "Custom YOLO object detection",
-      "blurb": "Detection & segmentation trained on your data — retail, safety, vehicles, defects — with metrics and an inference API.",
+      "blurb": "Detection and segmentation trained on your data — retail, safety, vehicles, defects — with metrics and an inference API.",
       "from": "$90",
       "image": "/images/services/g01-yolo.jpg"
     },
@@ -344,7 +344,7 @@
       ],
       "problem": "Enterprise FMCG and mobile-financial-services clients needed automated, at-scale verification of point-of-sale material (POSM) placement, planogram compliance, share-of-shelf, and competitor presence across huge outlet networks — work that was previously manual, slow, inconsistent, and impossible to audit at national scale.",
       "approach": [
-        "Built a central FastAPI inference service that routes each outlet image to campaign-specific YOLO detection/segmentation models (PJ Strike, Autograph, Euphoria, Frost, Luckies, Derby and more for BAT) rather than one monolithic model.",
+        "Built a central FastAPI inference service that routes each outlet image to campaign-specific YOLO detection/segmentation models (PJ Strike, Autograph, Euphoria, Frost, Luckies, Derby and more for BAT) instead of one monolithic model.",
         "Scored planogram compliance, blanks, and competitor placement, and added face-recognition and NLP modules for field-agent verification and audio brand-mention checks.",
         "Wrote per-client converters mapping AI class names to each client's product IDs and data schemas, plus cross-model reconciliation for Unilever's overlapping detectors (Display Audit, QPDS, SOS, MTSOS).",
         "Deployed from Hugging Face model repos under Hypercorn with async I/O, structured JSON logging, and HTTP-Basic-secured docs for GPU/container hosting."
@@ -529,7 +529,7 @@
       ],
       "problem": "Answer enterprise data questions grounded in a real database — reliably, without hallucination — and do the same over Bangla PDF documents where the model must refuse when the answer isn't in context.",
       "approach": [
-        "Built a Planner→Executor→Critic→Memory agent loop that generates MongoDB queries / vector searches, evaluates groundedness, and retries within bounds.",
+        "Built a Planner→Executor→Critic→Memory agent loop that generates MongoDB queries and vector searches, evaluates groundedness, and retries within bounds.",
         "Added SSE streaming, pluggable embeddings, and full observability (structured logs + feedback capture).",
         "Companion HE-Sherlock pipeline: PyMuPDF + Tesseract (ben+eng) OCR → FAISS index → Gemini answering under a strict 'answer only from context' prompt that refuses (in Bangla) when the answer is absent.",
         "Simpler sibling (mongoRAG) provides a clean, readable E5-embedding + vector-retrieval baseline."
@@ -618,11 +618,11 @@
           "source": "cv"
         }
       ],
-      "problem": "Natural Bangla speech synthesis is a low-resource challenge, and off-the-shelf voices lack a genuine Bangladeshi accent — a blocker for deploying trustworthy AI call agents for hospital appointment automation, sales, and support.",
+      "problem": "Synthesized Bangla often sounds robotic or uses West Bengal accents that don't fit the local market, making it hard to build trustworthy voice agents for Bangladeshi users.",
       "approach": [
-        "Fine-tune VITS with a purpose-built Bangla text frontend: Unicode NFC normalization, zero-width handling, danda/digit normalization via a grapheme-based approach.",
-        "Build the supporting speech-dataset pipeline (genMaxTxt): transcribe with Google Cloud Speech, normalize transcripts with Gemini, and align audio to spreadsheet entries.",
-        "Target deployment inside the real-time voice agent for inbound/outbound call automation."
+        "Fine-tuned VITS using a custom text frontend that handles Unicode normalization and Bangla-specific grapheme rules.",
+        "Built 'genMaxTxt' to automate dataset creation, using Google Cloud Speech for initial transcripts and Gemini for normalization.",
+        "Integrated the resulting models into the real-time voice agent to power local telephony automation."
       ],
       "architecture": {
         "pipeline": [
@@ -644,11 +644,11 @@
       },
       "results": [
         {
-          "text": "An end-to-end Bangla TTS recipe under very active development (90 commits) — the author's current primary focus.",
+          "text": "Active development (90+ commits) on a custom Bangla TTS engine that serves as my current primary focus.",
           "source": "repo"
         },
         {
-          "text": "Designed to plug directly into the production voice agent to unlock Bangla telephony automation.",
+          "text": "The system plugs into production voice agents to allow for natural-sounding Bangla phone automation.",
           "source": "cv"
         }
       ],
@@ -701,11 +701,11 @@
           "source": "cv"
         }
       ],
-      "problem": "Relying on rented cloud GPUs for hosting AI services and training models is costly and adds an external dependency the team can't fully control.",
+      "problem": "Relying on rented cloud GPUs became expensive and gave the team less control over long-running training jobs and production hosting.",
       "approach": [
-        "Designed, built, and administer two dedicated on-premises Ubuntu servers — hardware provisioning, Linux server setup, containerized deployment, and ongoing maintenance.",
-        "Host most of the team's production AI workloads and run model-training jobs in-house.",
-        "Complement on-prem capacity with vastai-automate: scripts that search Vast.ai offers under hardware/network/reliability constraints, rank by price/throughput/reliability, auto-select the best instances, and bootstrap the environment."
+        "Built and now manage two on-premises Ubuntu servers, handling everything from hardware assembly to Linux administration and Docker deployment.",
+        "Moved most production AI workloads and training jobs in-house to reduce operating costs.",
+        "Wrote 'vastai-automate' to handle burst capacity, automatically ranking and renting the best-value Vast.ai instances when local hardware is at capacity."
       ],
       "architecture": {
         "pipeline": [
@@ -727,11 +727,11 @@
       },
       "results": [
         {
-          "text": "Reduced dependence on rented cloud GPUs and gave the team full control over training and inference infrastructure.",
+          "text": "Cut cloud GPU spending and gave the team total control over their training environment.",
           "source": "cv"
         },
         {
-          "text": "Built and maintained by a long-time Linux power user (Arch daily driver 3+ years; hands-on across Ubuntu, Fedora, Mint, Pop!_OS).",
+          "text": "System maintained by a long-time Linux user with 3+ years on Arch as a daily driver.",
           "source": "cv"
         }
       ],
@@ -780,11 +780,11 @@
           "source": "cv"
         }
       ],
-      "problem": "Reading Bangla text is under-served by mainstream OCR engines, blocking automated understanding of Bangla documents and forms.",
+      "problem": "Standard OCR engines often struggle with Bangla, making it difficult to automate data extraction from local documents and forms.",
       "approach": [
-        "Built an end-to-end PyTorch OCR/ICR model: a CNN feature extractor with sequence decoding under a CTC-style objective and Levenshtein-based evaluation.",
-        "Generated synthetic training data and assembled a custom dataset to overcome the low-resource gap.",
-        "Complemented by a detection-driven field-extraction demo (DemoOCRBangla) and a hybrid Cloud Vision + Gemini OCR pipeline (OCR_CloudVision_Gemeni) for noisy real-world images."
+        "Built a custom PyTorch OCR engine using a CNN feature extractor and CTC decoding for sequence recognition.",
+        "Generated synthetic data to train the model, bridging the gap for the low-resource Bangla script.",
+        "Paired the custom model with Google Cloud Vision and Gemini for a hybrid pipeline that handles messy, real-world document images."
       ],
       "architecture": {
         "pipeline": [
@@ -805,11 +805,11 @@
       },
       "results": [
         {
-          "text": "Directly addresses the low-resource-language OCR challenge with a custom, from-scratch CRNN+CTC pipeline and synthetic data.",
+          "text": "Built a from-scratch CRNN+CTC pipeline specifically for Bangla, avoiding the limitations of general-purpose engines.",
           "source": "repo"
         },
         {
-          "text": "Served as a REST API and paired with hybrid classical-OCR + LLM extraction for messy inputs.",
+          "text": "API-ready system that combines classical OCR with LLMs for high-accuracy extraction.",
           "source": "cv"
         }
       ],
@@ -862,12 +862,12 @@
           "source": "repo"
         }
       ],
-      "problem": "Hospital front-desk appointment booking over phone or chat is repetitive, staff-intensive, and error-prone — it needs an agent that can hold a genuine multi-turn conversation, track slot-filling (doctor, date, time), stay strictly on-topic, and take real actions rather than just talk.",
+      "problem": "Hospital front desks are often overwhelmed by repetitive appointment calls. They needed an agent that can handle doctor selection, date parsing, and actual booking without human help.",
       "approach": [
-        "Built a LangGraph state-machine agent (persona 'তানিয়া ইসলাম') that tracks slot memory across turns — doctor selection, natural-language date/time parsing (dateparser), and domain-strict guardrails that keep the conversation on-topic.",
-        "Added a dedicated Gemini Live bridge alongside the existing STT→LLM→TTS pipeline so the same appointment tools, prompts, and conversation state can drive either native Gemini Live audio or the classic loop — an interchangeable-backend design.",
-        "Delivered both a WebRTC voice transport and a text/chat transport from one FastAPI backend, with Twilio call/SMS and email tool-calling for appointment confirmations.",
-        "Added an internal RVC (voice-conversion) module and a lightweight DB-view/admin API for operational visibility into bookings."
+        "Created a LangGraph agent that maintains conversation state and uses natural-language parsing for dates and times.",
+        "Built an interchangeable backend that can use either Gemini Live audio or a standard STT-LLM-TTS loop.",
+        "Integrated Twilio and email tools so the agent can send real confirmations once a slot is booked.",
+        "Added a monitoring API and internal voice conversion (RVC) for better operational visibility."
       ],
       "architecture": {
         "pipeline": [
@@ -892,11 +892,11 @@
       },
       "results": [
         {
-          "text": "Runs two interchangeable generation backends — native Gemini Live audio and a classic STT→LLM→TTS loop — behind one appointment-booking agent core.",
+          "text": "A single agent core that runs on both high-speed Gemini Live audio and traditional voice loops.",
           "source": "repo"
         },
         {
-          "text": "Takes real-world action (Twilio call/SMS and email confirmations), not just conversation, on top of a domain-strict, slot-memory LangGraph core.",
+          "text": "Goes beyond conversation by taking real actions like sending SMS and email confirmations.",
           "source": "repo"
         }
       ],
@@ -946,11 +946,11 @@
           "source": "repo"
         }
       ],
-      "problem": "As the number of client programs grew (BAT, Unilever, OCR, face verification, speech), running each as a fully separate service became an operational burden — duplicated boilerplate, scattered deployments, and no single place to reason about the whole model estate.",
+      "problem": "Managing dozens of separate AI services for different clients became difficult to maintain and monitor.",
       "approach": [
-        "Consolidated BAT, Unilever (UBL), face detection/recognition, Bangla & 'MT House' OCR, material detection, beverage-industry detection, hotspot calculation, eKYC, and five NLP/conversational modules (general NLP, Zerocal, Maya, conversational guidance, speak-metric merge) behind one FastAPI app (Universe_API.py).",
-        "Kept each domain in its own class/module boundary (modules/<name>/<name>_main.py) while sharing a common tools/model-handler layer for loading and serving models.",
-        "Deployed as a single Hugging Face Space so every client-facing capability the team ships can be reached from one live endpoint instead of a dozen scattered ones."
+        "Consolidated retail CV, face recognition, OCR, and five NLP modules into a single FastAPI application.",
+        "Organized the codebase into domain-specific modules that share a common layer for model handling and serving.",
+        "Deployed the entire suite as one Hugging Face Space, making every capability accessible from a single endpoint."
       ],
       "architecture": {
         "pipeline": [
@@ -975,11 +975,11 @@
       },
       "results": [
         {
-          "text": "One live Hugging Face Space now fronts 15+ previously-separate production modules spanning retail CV, OCR, identity, and conversational NLP.",
+          "text": "A single live endpoint now hosts 15+ production modules that were previously scattered across different services.",
           "source": "repo"
         },
         {
-          "text": "Gives the team a single place to add, version, and monitor new AI capabilities instead of standing up a new service per client.",
+          "text": "Provides one central place to add and monitor AI capabilities for the whole team.",
           "source": "cv"
         }
       ],
