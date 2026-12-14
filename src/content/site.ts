@@ -21,6 +21,24 @@ export const profile = {
   availability: "Open to BD & international / remote AI roles and freelance projects",
 } as const;
 
+// Homepage video introduction. `at` is the second in intro.mp4 where the topic
+// starts, so re-time these (and intro.en.vtt) whenever the video is re-cut.
+export const introVideo = {
+  src: "/video/intro.mp4",
+  poster: "/video/intro-cover.jpg",
+  length: "1 min 33 s",
+  chapters: [
+    { at: 0, label: "Who I am" },
+    { at: 17, label: "Electrical engineering to AI" },
+    { at: 24, label: "Freelance work, then HawkEyes" },
+    { at: 34, label: "Computer vision at 2M+ outlets" },
+    { at: 44, label: "Companies I have built AI for" },
+    { at: 52, label: "Chatbots, AI agents and voice agents" },
+    { at: 64, label: "The GPU servers behind it" },
+    { at: 74, label: "What you can find on this site" },
+  ],
+} as const;
+
 export const socials = {
   github: { label: "GitHub", handle: "@RH-NAYM", url: "https://github.com/RH-NAYM" },
   huggingface: {
